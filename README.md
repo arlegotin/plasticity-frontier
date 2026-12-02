@@ -4,46 +4,63 @@
 
 | Contribution | Result |
 | --- | --- |
-| **Exact linear construction** | Realize a chosen positive semidefinite learning map $G$ at zero output. One ordinary gradient step gives $\widehat\theta = G X^\top y/n$. The minimum squared weight norm and trainable parameter count have closed forms and can be attained together. |
+| **Exact linear construction** | Realize a chosen positive semidefinite learning map `G` at zero output. One ordinary gradient step gives `w_after = G @ (X.T @ y / n)`. The minimum squared weight norm and trainable parameter count have closed forms and can be attained together. |
 | **Measured linear benefit** | Adding an isotropic floor to the constrained selector lowered mean conditional coefficient risk from **0.7548 to 0.7061**, a **6.45% reduction** across 31 independent preparations. Empirical Bayes had lower error in a separate fixed-preparation benchmark. |
-| **Exact nonlinear extension** | A tanh network has initial kernel $\phi(x)^\top\phi(x') + c^2 q^\top q'$ and an exact, saturating first-step floor term. It had lower mean error than tuned random initialization in all three exploratory pilots. **Meta-SGD and learned RBF ridge had lower means than the floor network in all three.** The protected comparison was interrupted and has no verdict. |
+| **Exact nonlinear extension** | A tanh network starts with a kernel that combines learned features with a common learning strength. Its first-step floor term saturates according to an exact `tanh` formula. It had lower mean error than tuned random initialization in all three exploratory pilots. **Meta-SGD and learned RBF ridge had lower means than the floor network in all three.** The protected comparison was interrupted and has no verdict. |
 
 The reusable result is a way to control **what a gradient step learns before a new task arrives**, with a precise accounting of the weights it takes. The repository includes the constructor, a direct estimator for comparison, and independent checks of the nonlinear update and its baselines.
 
 ## The linear math: a common floor plus selected directions
 
-Take a scalar-output, bias-free, depth-$L$ linear network with all matrix entries trainable, $L\ge2$. The initial function is zero. Its parameter Jacobian can still have an input-space kernel of the form $K(x,x')=x^\top G x'$. For $n$ support examples in $X$ with labels $y$, use the squared loss $\|Xw-y\|^2/(2n)$ and update all layers simultaneously with Euclidean SGD. The canonical construction gives the **exact finite update** $\widehat\theta=Gz$ at step size 1, where $z=X^\top y/n$.
+Take a scalar-output linear network with no biases, `L >= 2` layers, and all matrix entries trainable. Its initial function is zero, but its parameter Jacobian can have the input-space kernel `K(x, x') = x.T @ G @ x'`. For `n` support examples in `X` with labels `y`, minimize the squared error `||X @ w - y||² / (2 * n)`. Update all layers simultaneously with Euclidean SGD at step size 1. The canonical construction gives the **exact finite update** below. In the equations, `.T` means transpose, `@` means matrix multiplication, and `**` means exponentiation.
 
-For a nonzero $G\succeq 0$, let $\lambda=\lambda_{\min}(G)$, let $\mu_i$ be its eigenvalues, and set $\Gamma=\lambda+\sum_i(\mu_i-\lambda)$. Among the specified linear networks with that initial kernel:
-
-```math
-\begin{aligned}
-m_{\min} &= \operatorname{rank}(G-\lambda I) + \mathbf{1}_{\lambda>0}, \\
-P_{\min} &= (d+1)m_{\min}+L-2, \\
-E_{\min} &= (L-1)\Gamma^{1/(L-1)}.
-\end{aligned}
+```text
+z       = X.T @ y / n
+w_after = G @ z
 ```
 
-$m_{\min}$ is the first hidden width, $P_{\min}$ counts independent trainable scalars, and $E_{\min}$ is the sum of squared weights at initialization. The later hidden layers can each have width one. The construction splits $G$ into $\lambda I$ and the eigen-directions of $G-\lambda I$. One initially zero incoming row with a nonzero output head supplies the floor. Rows with zero heads supply the excess directional gains.
+For a nonzero positive semidefinite `G`, let `lambda` be its smallest eigenvalue, `mu_i` its eigenvalues, and `I` the identity matrix. Write `Gamma = lambda + sum(mu_i - lambda)`, summing over all eigenvalues. The exact joint minima for networks with that initial kernel are:
 
-**Example.** For $G=\operatorname{diag}(4,1,1)$ at depth two, set the rows of $W$ to $(\sqrt{3},0,0)$ and $(0,0,0)$ and the head to $a=(0,1)^\top$. Then $W^\top a=0$ and $W^\top W+\|a\|^2 I=G$. After the step, the quadratic term in $(W+a z^\top)^\top(a+Wz)$ vanishes because $W^\top a=0$, leaving exactly $Gz$. This uses **width 2, 8 trainable scalars, and squared weight norm 4**. A zero-head factorization of the same $G$ needs width 3, 12 scalars, and squared norm 6. At fixed width, the floor uses a slot that could otherwise serve an extra direction. For $G=0$, the all-zero, width-one construction uses $d+L-1$ scalars and zero norm.
+```text
+m_min = rank(G - lambda * I) + (1 if lambda > 0 else 0)
+P_min = (d + 1) * m_min + L - 2
+E_min = (L - 1) * Gamma**(1 / (L - 1))
+```
 
-For Gaussian regression with trace-one task second moment $S$, the risk of a fixed $G$ is $1-2\operatorname{tr}(GS)+\operatorname{tr}(G^2Q)$, where $Q=\mathbb E[zz^\top]=(1+1/n)S+(1+\sigma^2)I/n$ and $\sigma^2$ is label-noise variance. This makes source-based selection under the joint norm and parameter caps a small spectral optimization. The proof and scope are in the [research note](docs/prepared_learning_research.pdf) and [blueprint](docs/blueprint.md).
+Here `d` is the input dimension, `m_min` is the first hidden width, `P_min` counts independent trainable scalars, and `E_min` is the sum of squared initial weights. Later hidden layers can each have width one. One initially zero incoming row with a nonzero output head supplies the common gain `lambda * I`. Rows with zero heads supply the excess directional gains in `G - lambda * I`.
+
+**Worked example.** Take `G = diag(4, 1, 1)` at depth two. The three diagonal entries say how strongly the first step learns each input direction. Set the two rows of `W` to `(sqrt(3), 0, 0)` and `(0, 0, 0)`, and set the head `a` to `(0, 1)`. Then `W.T @ a = 0` and `W.T @ W + ||a||² * I = G`. In the simultaneous update below, the quadratic term contains `a.T @ W = 0`, leaving exactly `G @ z`.
+
+```text
+W_after = W + outer(a, z)
+a_after = a + W @ z
+w_after = W_after.T @ a_after = G @ z
+```
+
+This uses **width 2, 8 trainable scalars, and squared weight norm 4**. A zero-head factorization of the same `G` needs width 3, 12 scalars, and squared norm 6. At fixed width, the floor uses one slot that could otherwise serve another direction. For `G = 0`, the all-zero, width-one construction uses `d + L - 1` scalars and zero norm.
+
+For Gaussian regression, `S` is the trace-one task second moment, and `noise_var` is the label-noise variance. The conditional coefficient risk for a fixed `G` has a closed form. Here `tr` is the matrix trace and `Q` is the second moment of `z`.
+
+```text
+Q         = (1 + 1/n) * S + (1 + noise_var) * I / n
+Risk_S(G) = 1 - 2 * tr(G @ S) + tr(G @ G @ Q)
+```
+
+This makes selection under the joint norm and parameter caps a small spectral optimization. The [research note](docs/prepared_learning_research.pdf) and [blueprint](docs/blueprint.md) give the proof and assumptions.
 
 ## The nonlinear math: the first step is exactly computable
 
-Use $f(x)=\sum_i a_i\tanh(V_iq)$ with $q=(x,1)$. At initialization, set $V=[U;0]$ and $a=[0;c]$ with $c>0$. The 31 learned rows of $U$ contribute through their **head** gradients. The zero row contributes through its **incoming-weight** gradient. The output is exactly zero and all 320 coordinates can adapt.
+Append a constant to the input to get `q = (x, 1)`. The model sums `a_i * tanh(V_i @ q)` over 32 hidden units. At initialization, the 31 learned incoming rows `U` have zero output heads. The final row is zero and has a positive head `c`. The output is exactly zero. The first 31 units contribute through their **head** gradients and the final unit through its **incoming-weight** gradient. All 320 coordinates can adapt.
 
-Let $\phi(x)=\tanh(Uq)$, let $\Phi_S$ be the support feature matrix, and let $z=Q_S^\top y/n$ with $Q_S$ the augmented support input matrix. The initial Jacobian kernel and the output after one simultaneous SGD step of size $\eta$ are
+Let `phi(x) = tanh(U @ q)` and `Phi_S` be the matrix of those features on the support set. Let `z = Q_S.T @ y / n`, where `Q_S` contains the augmented support inputs, and let `q' = (x', 1)`. The initial Jacobian kernel and the output after one simultaneous SGD step of size `eta` are:
 
-```math
-\begin{aligned}
-K_0(x,x') &= \phi(x)^\top\phi(x') + c^2 q^\top q', \\
-f_1(x) &= \eta\,\phi(x)^\top\Phi_S^\top y/n + c\tanh(\eta c\,q^\top z).
-\end{aligned}
+```text
+K_0(x, x') = dot(phi(x), phi(x')) + c**2 * dot(q, q')
+f_1(x)     = eta * dot(phi(x), Phi_S.T @ y) / n
+             + c * tanh(eta * c * dot(q, z))
 ```
 
-The finite step and its tangent approximation differ in the last term. The tangent floor is $\eta c^2 q^\top z$. With $t=q^\top z$, their difference starts at $-\eta^3c^4t^3/3$ and its absolute value is at most $|\eta|^3c^4|t|^3/3$. An independent NumPy fixture matched the first-step formula to **$8.33\times10^{-17}$ absolute error**. The formula describes the first step. Later updates can change the features and special head, and the linear resource theorem applies only to its stated architecture. [Derivation and checks](docs/nonlinear_v1/mathematics.md).
+The tangent approximation replaces the last term with `eta * c**2 * t`, where `t = dot(q, z)`. The leading term of the difference near `t = 0` is `-eta**3 * c**4 * t**3 / 3`. The absolute difference is bounded by `abs(eta)**3 * c**4 * abs(t)**3 / 3`. An independent NumPy fixture matched the first-step formula to **8.33 × 10⁻¹⁷ absolute error**. Later updates can change the features and special head. The resource minima above apply to the linear architecture. [Derivation and checks](docs/nonlinear_v1/mathematics.md).
 
 ## Evidence from the two studies
 
