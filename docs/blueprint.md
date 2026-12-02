@@ -1373,3 +1373,44 @@ After adding these competing mechanism classes, repeated targeted searches chief
 [R29]: https://arxiv.org/abs/2607.13631
 [R30]: https://patents.google.com/patent/JP7275350B2/en
 
+
+
+## 13. Nonlinear continuation: deliver measured results
+
+The4November2026 user amendment removes artificial operational storage caps.
+The nonlinear continuation must proceed toward completed protected evaluation,
+analysis, independent checks and reproducible results, including a valid negative
+result. A self-imposed byte budget or percentage of free disk is not a reason to
+end this research. Use measured actual filesystem availability, forecast additional
+checkpoint/raw-data/replay/export storage, monitor it, and resume equivalent work
+after genuine operational interruptions. Preserve scientific sample sizes, method
+family, statistical rules, raw records and historical source/artifacts.
+
+The exact deep-linear theory and historical evidence above retain their original
+scope. The nonlinear scientific contract is
+`docs/superpowers/specs/2026-11-03-nonlinear-iteration-v1-design.md`; the authorized
+continuation is
+`docs/superpowers/plans/2026-11-04-nonlinear-actual-storage-continuation.md`.
+
+Campaign storage must scale with new evidence. Keep one validated append session
+and a temporary preparation index; validate the full journal on opening/resume and
+before conclusions, without repeatedly decoding every prior preparation. Live RAM
+and destination free-space checks remain active. With no external disk quota,
+whole-tree logical byte totals are measured initially and when explicitly forced
+for accounting; they must not dominate training or impose a hidden storage cap.
+
+The first actual-storage protected campaign was interrupted for this measured
+indexing defect after18complete preparations. Its frozen protocol and every raw
+record/checkpoint remain retained, with missing outcomes explicitly NOT_RUN and no
+complete-family verdict. The successor `nonlinear_v1_indexed_20261104` requires
+committed repaired code, matching gates, a fresh scoped pilot and fresh protected
+root. Its recovery contract is
+`docs/superpowers/specs/2026-11-04-nonlinear-storage-index-amendment.md`.
+
+The indexed development completed source tuning and24pilot preparations, then
+exposed a RAM-default identity defect before protection. Available-memory
+fluctuations must not silently change a recorded execution envelope. Reuse that
+envelope for resume/extension while retaining live resource checks. Continue in
+`nonlinear_v1_stable_runtime_20261104` under the binding amendment
+`docs/superpowers/specs/2026-11-04-nonlinear-runtime-continuation-amendment.md`;
+earlier evidence remains retained and no artificial storage cap is introduced.

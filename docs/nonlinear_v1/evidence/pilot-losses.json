@@ -1,0 +1,31 @@
+{
+  "pilots": {
+    "actual_storage": {
+      "file": "actual_storage.csv.gz",
+      "pilot_hash": "3b54b39969c5e4d0955ee4e9b26b1273216b242b6a63fe3470957023118f4380",
+      "rows": 33792,
+      "scientific_hash": "75b83a0e7c08653cebcfe8e2e0be1270721db562eb36093c2911ca0fddeae1e8",
+      "sha256": "f2bbbee36a0adab20e92dc253a1307237076ba56c0917b629c23ec7577117a2b",
+      "source_commit": "cf9367c342ecc3add97740363fc996012011b398"
+    },
+    "archived": {
+      "file": "archived.csv.gz",
+      "pilot_hash": "530123c1ecdba97d805d890662dc9701ac8a96f2c29cd5f451dc52581196fbeb",
+      "rows": 33792,
+      "scientific_hash": "4f7af8421026a081e6bf0883d5fa5f17bf5f22417f27cd8b7b43f2730ddfdea2",
+      "sha256": "a6a1d93565196fdede53031e9a068748bc835adf2e00e5db02cbb5aa8441297f",
+      "source_commit": "f35278931ec7764e4799a78dbd29093bf027c875"
+    },
+    "indexed": {
+      "file": "indexed.csv.gz",
+      "pilot_hash": "f28c0ee512219f64b7f3c54fb7286800f0809c25b5a2fa1955ca077c4c2711e2",
+      "rows": 33792,
+      "scientific_hash": "07869e690c7c3a50cd486dfcc7ac509396b47f15ec643a07db79864fe1cac47e",
+      "sha256": "372d516f1be2fa33401c4f6d9dd497f2109f23bb9ec9cedf3b2bfa17201189b2",
+      "source_commit": "2180a320172b289b71a571667d0525d9b92c7077"
+    }
+  },
+  "query_count": 256,
+  "role": "exploratory_pilot",
+  "schema_version": 1
+}

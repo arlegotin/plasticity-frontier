@@ -12,3 +12,5 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - name: Verify committed result data and replay receipt
         run: python3 scripts/verify_public_results.py
+      - name: Verify the three nonlinear exploratory pilot tables
+        run: python3 docs/nonlinear_v1/evidence/verify_pilot_losses.py

@@ -13,6 +13,9 @@ license-files = ["LICENSE", "LICENSING.md", "NOTICE", "THIRD_PARTY_NOTICES.md", 
 requires-python = ">=3.12"
 dependencies = ["numpy", "scipy", "matplotlib"]
 
+[project.optional-dependencies]
+nonlinear = ["torch"]
+
 [project.urls]
 Repository = "https://github.com/arlegotin/plasticity-frontier"
 Issues = "https://github.com/arlegotin/plasticity-frontier/issues"
@@ -20,8 +23,11 @@ Results = "https://github.com/arlegotin/plasticity-frontier/blob/main/docs/resul
 Reproduction = "https://github.com/arlegotin/plasticity-frontier/blob/main/REPRODUCE.md"
 
 [tool.setuptools]
-packages = ["prepared_learning", "checks"]
+packages = ["prepared_learning", "prepared_learning.nonlinear", "checks"]
 
 [tool.setuptools.package-dir]
 prepared_learning = "src/prepared_learning"
 checks = "checks"
+
+[tool.setuptools.data-files]
+"share/plasticity-frontier/scripts" = ["scripts/verify_nonlinear_results.py"]

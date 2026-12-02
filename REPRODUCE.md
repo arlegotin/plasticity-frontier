@@ -1,6 +1,8 @@
 # Reproduction and execution guide
 
 For the project idea and current result, start with [README.md](README.md).
+This guide covers the original one-step linear study. For the nonlinear CPU
+quick start and portable pilot archive, see [Reproduce the nonlinear prototype](docs/nonlinear_v1/reproduce.md).
 The completed scientific campaign executed commit
 `0b493b194c23456845812bea905f76ebbdd01b13`; release documentation and packaging
 commits do not change that identity.

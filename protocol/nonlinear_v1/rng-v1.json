@@ -1,0 +1,57 @@
+{
+  "domains": [
+    "environment",
+    "source/train",
+    "source/validation",
+    "target/support/inputs",
+    "target/support/observation-noise",
+    "target/query/inputs",
+    "teacher/direction",
+    "teacher/amplitude",
+    "teacher/frequency",
+    "teacher/phase",
+    "initialization",
+    "minibatches/update/slot",
+    "torch-generator",
+    "bootstrap",
+    "shift"
+  ],
+  "mapping": {
+    "bit_generator": "PCG64",
+    "generator": "nonlinear_sinusoid_v1",
+    "key_encoding": "canonical sorted compact UTF-8 typed JSON; SHA-256; eight little-endian uint32 entropy words",
+    "mapping_version": 1,
+    "numpy_version": "2.5.4",
+    "seed_sequence": "numpy.random.SeedSequence",
+    "torch_seed": "distinct torch-generator child; first eight SHA-256 bytes little-endian, low 63 bits"
+  },
+  "pilot_root_scope": {
+    "base_root": "variance-pilot2026110303",
+    "derivation": "SHA256(canonical_JSON([\"nonlinear-pilot-root-scope-v1\",base_root,study_id,locked_selection_hash])) hex becomes RngKey.root",
+    "protected_root": "separate fresh128-bit system randomness only after valid freeze",
+    "reason": "fresh pilot after locked HPO selection; fixture workers use mechanism root/phase",
+    "version": 1
+  },
+  "protected_policy": "fresh 128-bit root at freeze; generation and scoring require validated frozen capability; no protected roots issued",
+  "test_vector": {
+    "first_four_standard_normal": [
+      0.43643724440001497,
+      2.139992995475274,
+      0.03906893931837918,
+      0.3188390740492745
+    ],
+    "key": {
+      "generator": "nonlinear_sinusoid_v1",
+      "mapping_version": 1,
+      "phase": "mechanism",
+      "replicate": 0,
+      "root": [
+        "text",
+        "mechanism2026110302"
+      ],
+      "stream": [],
+      "task": 0
+    },
+    "sha256": "824bb20cbe1d263ce3fb25c4184b7709c2380150c358be6c86a6c9a793b7a43e"
+  }
+}

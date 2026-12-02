@@ -1,0 +1,943 @@
+{
+  "checks_run": [
+    "python3 scripts/verify_public_results.py",
+    ".venv/bin/python -m prepared_learning check-theory --config configs/exploration/exact_cases.json",
+    ".venv/bin/python -m prepared_learning check-geometry --suite adversarial",
+    ".venv-nonlinear/bin/python -m pip check",
+    ".venv-nonlinear/bin/python -I -c (import both installed packages outside the checkout; assert torch absent in sys.modules)",
+    ".venv-nonlinear/bin/python -m prepared_learning.nonlinear check-mechanism --output $out/mechanism",
+    ".venv-nonlinear/bin/python -m prepared_learning.nonlinear smoke --config configs/nonlinear_v1/smoke.stable-runtime-20261104.json --output $out/smoke",
+    ".venv-nonlinear/bin/python -m unittest -v tests.nonlinear.test_models tests.nonlinear.test_mechanism tests.nonlinear.test_data tests.nonlinear.test_meta_gradients tests.nonlinear.test_baselines tests.nonlinear.test_analysis.AnalysisTests.test_missing_nonfinite_no_completecase tests.nonlinear.test_runtime_continuation",
+    "python3 artifacts/nonlinear_v1/publication/assemble.py --output $out/blocked-evidence.zip",
+    ".venv-nonlinear/bin/python reports/nonlinear_v1/blocked-20261104/reproduction/blocked_package.py verify $out/blocked-evidence.zip",
+    ".venv-nonlinear/bin/python <each local pilot independent_reader> <pilot_path> <$out/new-audit.json>"
+  ],
+  "date": "2026-12-02",
+  "historical_development_time": {
+    "scope": "Parent tuning and initial pilot invocations only. Includes the original ineligible tuning attempt. Excludes extension, confirmation, the later paused tuner, calibration, software checks, reporting and replay.",
+    "stages": [
+      {
+        "receipt": "runs/nonlinear_v1/campaign-receipts/20261103T215211Z-hpo/command.json",
+        "stage": "ineligible_original_HPO",
+        "wall_seconds": 10217.843376958044
+      },
+      {
+        "receipt": "runs/nonlinear_v1/campaign-receipts/20261104T012616Z-hpo/command.json",
+        "stage": "corrected_HPO",
+        "wall_seconds": 11021.505894291913
+      },
+      {
+        "receipt": "runs/nonlinear_v1/campaign-receipts/20261104T043257Z-pilot/command.json",
+        "stage": "fresh_variance_resource_pilot",
+        "wall_seconds": 6219.3369594170945
+      },
+      {
+        "receipt": "runs/nonlinear_v1/actual-storage-20261104/command-receipts/20261104T095158Z-tune/command.json",
+        "stage": "actual-storage-20261104 tune",
+        "wall_seconds": 5354.381757333991
+      },
+      {
+        "receipt": "runs/nonlinear_v1/actual-storage-20261104/command-receipts/20261104T112321Z-pilot/command.json",
+        "stage": "actual-storage-20261104 pilot",
+        "wall_seconds": 3250.7899917500326
+      },
+      {
+        "receipt": "runs/nonlinear_v1/indexed-20261104/command-receipts/20261104T140950Z-tune/command.json",
+        "stage": "indexed-20261104 tune",
+        "wall_seconds": 4454.061089791008
+      },
+      {
+        "receipt": "runs/nonlinear_v1/indexed-20261104/command-receipts/20261104T152453Z-pilot/command.json",
+        "stage": "indexed-20261104 pilot",
+        "wall_seconds": 2580.794734957977
+      }
+    ],
+    "sum_wall_seconds": 43098.71380450006
+  },
+  "implementation_base_commit": "b90ee03ce79c51fefbfd94fd26233a946a7d4142",
+  "pilot_scope": "Three distinct exploratory 24-preparation cohorts reported separately. Same statistical design and selected method configurations. No pooling or primary intervals.",
+  "pilots": {
+    "actual_storage": {
+      "files": {
+        "independent_reader": "runs/nonlinear_v1/actual-storage-20261104/audit_initial_pilot.py",
+        "pilot_file_sha256": "c47fb9c9550d956fc51b7539d8cfa327fe88d9cef0aced60bf0c28dc8875f34a",
+        "pilot_path": "runs/nonlinear_v1/actual-storage-20261104/pilot/20261104T112323Z-0373aef2/pilot.json",
+        "prior_audit_path": "runs/nonlinear_v1/actual-storage-20261104/pilot/20261104T112323Z-0373aef2/independent-initial-pilot-audit.json",
+        "selection_path": "runs/nonlinear_v1/actual-storage-20261104/tuning/20261104T095200Z-0eb21791/selection.json"
+      },
+      "method_terminals": 264,
+      "noiseless_loss_rows": 33792,
+      "pilot_hash": "3b54b39969c5e4d0955ee4e9b26b1273216b242b6a63fe3470957023118f4380",
+      "preparations": 24,
+      "risk_by_method": {
+        "B0": {
+          "mean": 1.0082837653569003,
+          "preparation_sd": 0.04758407084024392,
+          "preparation_standard_error": 0.009713057786920469
+        },
+        "B1": {
+          "mean": 0.5246595518473905,
+          "preparation_sd": 0.034751736013557556,
+          "preparation_standard_error": 0.007093668409093167
+        },
+        "B2": {
+          "mean": 0.49171258826408065,
+          "preparation_sd": 0.033776932583775184,
+          "preparation_standard_error": 0.006894687492219686
+        },
+        "B3": {
+          "mean": 0.5204943168348605,
+          "preparation_sd": 0.036402623487127986,
+          "preparation_standard_error": 0.007430654403509835
+        },
+        "B4": {
+          "mean": 0.518380106686811,
+          "preparation_sd": 0.03713814335404741,
+          "preparation_standard_error": 0.007580791767645866
+        },
+        "B5": {
+          "mean": 0.45760126767864223,
+          "preparation_sd": 0.03561395282524586,
+          "preparation_standard_error": 0.007269667678783644
+        },
+        "B6": {
+          "mean": 0.5223486650115529,
+          "preparation_sd": 0.03687284680494869,
+          "preparation_standard_error": 0.007526638336328109
+        },
+        "B7": {
+          "mean": 0.5098095222606239,
+          "preparation_sd": 0.035332677248759554,
+          "preparation_standard_error": 0.007212252542158758
+        },
+        "B8": {
+          "mean": 0.6446796164220817,
+          "preparation_sd": 0.04771440508848757,
+          "preparation_standard_error": 0.00973966215393765
+        },
+        "B9": {
+          "mean": 0.43006361329095727,
+          "preparation_sd": 0.02949498335279192,
+          "preparation_standard_error": 0.006020638265518701
+        },
+        "F": {
+          "mean": 0.5180550543895379,
+          "preparation_sd": 0.03737763467664173,
+          "preparation_standard_error": 0.007629677729160896
+        }
+      },
+      "scientific_hash": "75b83a0e7c08653cebcfe8e2e0be1270721db562eb36093c2911ca0fddeae1e8",
+      "selection_hash": "cd7f3a31d7e54b33e0937a1453959995fd6545d872daa00f390026c427798714",
+      "source_commit": "cf9367c342ecc3add97740363fc996012011b398",
+      "source_config": {
+        "alpha": 0.05,
+        "amplitude_max": 1.5,
+        "amplitude_min": 0.5,
+        "checkpoint_every": 250,
+        "checkpoint_seconds": 60.0,
+        "contrasts": 10,
+        "d": 8,
+        "deterministic": true,
+        "device": "cpu",
+        "direction_decay": 4.0,
+        "dtype": "float64",
+        "execution_microbatch": 16,
+        "generator_version": "nonlinear_sinusoid_v1",
+        "logical_meta_batch": 16,
+        "margin": 0.02,
+        "max_outer_updates": 2000,
+        "methods": [
+          "F",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9"
+        ],
+        "noise_sd": 0.2,
+        "omega_max": 1.5,
+        "omega_min": 0.75,
+        "phase": "pilot",
+        "preparations": null,
+        "schema_version": 1,
+        "steps": 5,
+        "study_id": "nonlinear_v1_actual_storage_20261104",
+        "support_size": 16,
+        "target_queries": 256,
+        "target_tasks": 128,
+        "train_queries": 64,
+        "train_tasks": 1024,
+        "validation_every": 250,
+        "validation_queries": 128,
+        "validation_tasks": 256,
+        "width": 32
+      }
+    },
+    "archived": {
+      "files": {
+        "catalog": "artifacts/nonlinear_v1/publication/catalog.json",
+        "pilot_archive_member": "workspace/runs/nonlinear_v1/pilot/20261104T043301Z-ad5d2b51/pilot.json",
+        "risk_csv": "reports/nonlinear_v1/blocked-20261104/csv/pilot-risks.csv",
+        "selection_archive_member": "workspace/runs/nonlinear_v1/tuning/20261104T012619Z-70423ff5/selection.json"
+      },
+      "method_terminals": 264,
+      "noiseless_loss_rows": 33792,
+      "pilot_hash": "530123c1ecdba97d805d890662dc9701ac8a96f2c29cd5f451dc52581196fbeb",
+      "preparations": 24,
+      "risk_by_method": {
+        "B0": {
+          "mean": 0.9959527972406441,
+          "preparation_standard_error": 0.01112703514703802
+        },
+        "B1": {
+          "mean": 0.5107039587592938,
+          "preparation_standard_error": 0.006685696395521381
+        },
+        "B2": {
+          "mean": 0.47999064791407253,
+          "preparation_standard_error": 0.006778632080892331
+        },
+        "B3": {
+          "mean": 0.5066747973160427,
+          "preparation_standard_error": 0.006775965354614811
+        },
+        "B4": {
+          "mean": 0.5056330320229101,
+          "preparation_standard_error": 0.006811800924072942
+        },
+        "B5": {
+          "mean": 0.4485837927943379,
+          "preparation_standard_error": 0.007048757191654153
+        },
+        "B6": {
+          "mean": 0.5081244635980454,
+          "preparation_standard_error": 0.006662793868324858
+        },
+        "B7": {
+          "mean": 0.49732548350701666,
+          "preparation_standard_error": 0.00691129917345826
+        },
+        "B8": {
+          "mean": 0.6283278396957503,
+          "preparation_standard_error": 0.009587940341693867
+        },
+        "B9": {
+          "mean": 0.42135358174601023,
+          "preparation_standard_error": 0.005735662359122345
+        },
+        "F": {
+          "mean": 0.5043953573255093,
+          "preparation_standard_error": 0.006839944831538672
+        }
+      },
+      "scientific_hash": "4f7af8421026a081e6bf0883d5fa5f17bf5f22417f27cd8b7b43f2730ddfdea2",
+      "selection_hash": "48e4ccd7bf91108b54cfd9f6cf9fe8326f8e4298a62aa1ed104a19bfdc5c8b3e",
+      "source_commit": "f35278931ec7764e4799a78dbd29093bf027c875",
+      "source_config": {
+        "alpha": 0.05,
+        "amplitude_max": 1.5,
+        "amplitude_min": 0.5,
+        "checkpoint_every": 250,
+        "checkpoint_seconds": 60.0,
+        "contrasts": 10,
+        "d": 8,
+        "deterministic": true,
+        "device": "cpu",
+        "direction_decay": 4.0,
+        "dtype": "float64",
+        "execution_microbatch": 1,
+        "generator_version": "nonlinear_sinusoid_v1",
+        "logical_meta_batch": 16,
+        "margin": 0.02,
+        "max_outer_updates": 2000,
+        "methods": [
+          "F",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9"
+        ],
+        "noise_sd": 0.2,
+        "omega_max": 1.5,
+        "omega_min": 0.75,
+        "phase": "pilot",
+        "preparations": null,
+        "schema_version": 1,
+        "steps": 5,
+        "study_id": "nonlinear_v1",
+        "support_size": 16,
+        "target_queries": 256,
+        "target_tasks": 128,
+        "train_queries": 64,
+        "train_tasks": 1024,
+        "validation_every": 250,
+        "validation_queries": 128,
+        "validation_tasks": 256,
+        "width": 32
+      }
+    },
+    "indexed": {
+      "files": {
+        "independent_reader": "runs/nonlinear_v1/indexed-20261104/audit_initial_pilot.py",
+        "pilot_file_sha256": "641407e5125ce89fe3050e4c29f0f70f5e98b0cff0f6d7bdd60d2d2b7ccea0a5",
+        "pilot_path": "runs/nonlinear_v1/indexed-20261104/pilot/20261104T152456Z-45654c4e/pilot.json",
+        "prior_audit_path": "runs/nonlinear_v1/indexed-20261104/pilot/20261104T152456Z-45654c4e/independent-initial-pilot-audit.json",
+        "selection_path": "runs/nonlinear_v1/indexed-20261104/tuning/20261104T140952Z-acf318c0/selection.json"
+      },
+      "method_terminals": 264,
+      "noiseless_loss_rows": 33792,
+      "pilot_hash": "f28c0ee512219f64b7f3c54fb7286800f0809c25b5a2fa1955ca077c4c2711e2",
+      "preparations": 24,
+      "risk_by_method": {
+        "B0": {
+          "mean": 1.0056038735750488,
+          "preparation_sd": 0.05673475353745068,
+          "preparation_standard_error": 0.011580933070776423
+        },
+        "B1": {
+          "mean": 0.5222679308930654,
+          "preparation_sd": 0.02843370403302637,
+          "preparation_standard_error": 0.005804005531519232
+        },
+        "B2": {
+          "mean": 0.4910265566737809,
+          "preparation_sd": 0.027550173156101473,
+          "preparation_standard_error": 0.005623655546480919
+        },
+        "B3": {
+          "mean": 0.5163438206796408,
+          "preparation_sd": 0.029044337168656214,
+          "preparation_standard_error": 0.005928650498379968
+        },
+        "B4": {
+          "mean": 0.5150189328060023,
+          "preparation_sd": 0.02971600053340168,
+          "preparation_standard_error": 0.006065753208592239
+        },
+        "B5": {
+          "mean": 0.4501838496613523,
+          "preparation_sd": 0.028164226803616858,
+          "preparation_standard_error": 0.005748998722406546
+        },
+        "B6": {
+          "mean": 0.5184788424059384,
+          "preparation_sd": 0.028570668468037748,
+          "preparation_standard_error": 0.005831963279743104
+        },
+        "B7": {
+          "mean": 0.5081185992783467,
+          "preparation_sd": 0.028006836329531687,
+          "preparation_standard_error": 0.005716871526416262
+        },
+        "B8": {
+          "mean": 0.6514728727492252,
+          "preparation_sd": 0.046083846591684116,
+          "preparation_standard_error": 0.009406825794526981
+        },
+        "B9": {
+          "mean": 0.4291369439096555,
+          "preparation_sd": 0.02231704668955684,
+          "preparation_standard_error": 0.004555448079606897
+        },
+        "F": {
+          "mean": 0.5145532809271444,
+          "preparation_sd": 0.029117347140480743,
+          "preparation_standard_error": 0.005943553596472057
+        }
+      },
+      "scientific_hash": "07869e690c7c3a50cd486dfcc7ac509396b47f15ec643a07db79864fe1cac47e",
+      "selection_hash": "8bb30579c3d237ffb67650c155419762a471408cf323c0830324a32539f0841e",
+      "source_commit": "2180a320172b289b71a571667d0525d9b92c7077",
+      "source_config": {
+        "alpha": 0.05,
+        "amplitude_max": 1.5,
+        "amplitude_min": 0.5,
+        "checkpoint_every": 250,
+        "checkpoint_seconds": 60.0,
+        "contrasts": 10,
+        "d": 8,
+        "deterministic": true,
+        "device": "cpu",
+        "direction_decay": 4.0,
+        "dtype": "float64",
+        "execution_microbatch": 16,
+        "generator_version": "nonlinear_sinusoid_v1",
+        "logical_meta_batch": 16,
+        "margin": 0.02,
+        "max_outer_updates": 2000,
+        "methods": [
+          "F",
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9"
+        ],
+        "noise_sd": 0.2,
+        "omega_max": 1.5,
+        "omega_min": 0.75,
+        "phase": "pilot",
+        "preparations": null,
+        "schema_version": 1,
+        "steps": 5,
+        "study_id": "nonlinear_v1_indexed_20261104",
+        "support_size": 16,
+        "target_queries": 256,
+        "target_tasks": 128,
+        "train_queries": 64,
+        "train_tasks": 1024,
+        "validation_every": 250,
+        "validation_queries": 128,
+        "validation_tasks": 256,
+        "width": 32
+      }
+    }
+  },
+  "primary_status": "INCOMPLETE_PROTECTED_FAMILY_NO_VERDICT",
+  "protected_inventory": {
+    "committed_task_blocks": 9216,
+    "completed_preparations": 18,
+    "failed_completed_method_terminals": 0,
+    "interruption_receipt": "runs/nonlinear_v1/actual-storage-20261104/interruption-storage-scaling.json",
+    "method_count": 11,
+    "missing_loss_units": 2258432,
+    "planned_preparations": 419,
+    "protocol_hash": "827d6a822db2821ea60786ac1711f25fb2305765b59bafba5d0f50e6b235156b",
+    "protocol_path": "protocol/nonlinear_v1/actual-storage-20261104/confirmation.json",
+    "recorded_loss_units": 101376,
+    "run_path": "runs/nonlinear_v1/actual-storage-20261104/confirmation",
+    "scientific_hash": "75b83a0e7c08653cebcfe8e2e0be1270721db562eb36093c2911ca0fddeae1e8",
+    "scope": "protected run journal inventory and preparation terminal checksums; no protected task loss files opened and no performance analysis",
+    "source_commit": "cf9367c342ecc3add97740363fc996012011b398",
+    "tasks_per_preparation": 512,
+    "terminal_campaign_manifest_present": false
+  },
+  "public_data": {
+    "implementation_manifest": "evidence/implementation-manifest.json",
+    "pilot_loss_index": "evidence/pilot-losses.json",
+    "scope": "Public compact exploratory loss projections. All original run paths and archive names in historical records refer to locations on the original machine. Protected inputs and outcomes remain local."
+  },
+  "role": "closeout_checks_and_exploratory_summaries",
+  "schema_version": 1,
+  "selected_method_configs": {
+    "B0": {
+      "predictor_config": {
+        "inner_rate": null,
+        "input_dimension": 8,
+        "method_id": "B0",
+        "optimizer_name": "sgd",
+        "outer_rate": null,
+        "penalty": null,
+        "predictor_mode": "zero",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B1": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B1",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B1",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B2": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B2",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B2",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B3": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B3",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B3",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B4": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B4",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B4",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B5": {
+      "predictor_config": {
+        "inner_rate": 0.01,
+        "input_dimension": 8,
+        "method_id": "B5",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.01,
+        "input_dimension": 8,
+        "method_id": "B5",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B6": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B6",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "B6",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B7": {
+      "predictor_config": {
+        "inner_rate": null,
+        "input_dimension": 8,
+        "method_id": "B7",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": 1.0,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": null,
+        "input_dimension": 8,
+        "method_id": "B7",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": 1.0,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B8": {
+      "predictor_config": {
+        "inner_rate": 0.3,
+        "input_dimension": 8,
+        "method_id": "B8",
+        "optimizer_name": "sgd",
+        "outer_rate": null,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "B9": {
+      "predictor_config": {
+        "inner_rate": null,
+        "input_dimension": 8,
+        "method_id": "B9",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.001,
+        "penalty": 0.001,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": null,
+        "input_dimension": 8,
+        "method_id": "B9",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.001,
+        "penalty": 0.001,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    },
+    "F": {
+      "predictor_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "F",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      },
+      "training_config": {
+        "inner_rate": 0.1,
+        "input_dimension": 8,
+        "method_id": "F",
+        "optimizer_name": "sgd",
+        "outer_rate": 0.01,
+        "penalty": null,
+        "predictor_mode": "fitted",
+        "steps": 5,
+        "width": 32
+      }
+    }
+  },
+  "stable_runtime_stopped_tune": {
+    "attempt": "runs/nonlinear_v1/stable-runtime-20261104/tuning/20261104T162844Z-6eb9260c",
+    "failed_fit_receipts": 3,
+    "hashed_fit_receipts": 349,
+    "new_selection_emitted": false,
+    "pause_receipt": "runs/nonlinear_v1/stable-runtime-20261104/operational-events/terminal-closed-for-user-pause.json",
+    "receipted_outer_updates": 512054
+  },
+  "verification": {
+    "archive_recovery_supplement": {
+      "bytes": 2400488,
+      "path": "artifacts/nonlinear_v1/publication/review-recovery-supplement.zip",
+      "sha256": "b19032770d902a1253fd05b372af8ae851350e594dbeba0fac6d90ce71d2d4e6",
+      "verified": "whole-file checksum and size"
+    },
+    "archived_pilot": {
+      "archive_sha256": "5a944c37bc15f14d5759373b2c41d21f1b4c27e09e289c9feaa10da09083e1db",
+      "claim_scope": "artifact hashes and development arithmetic; not protected inference or independently repeated training",
+      "independent_audit": "passed",
+      "member_count": 138313,
+      "outcome": "RESOURCE_INFEASIBLE_FOR_DECLARED_PRECISION",
+      "pilot_preparations": 24,
+      "pilot_raw_loss_rows": 33792,
+      "primary_intervals": null,
+      "primary_status": "NOT_RUN_RESOURCE_BLOCK",
+      "protected_root": null,
+      "status": "verified_blocked_evidence",
+      "training_implementation_imported": false,
+      "uncompressed_bytes": 1992204211
+    },
+    "focused_cpu_tests": {
+      "errors": 0,
+      "failures": 0,
+      "seconds": 9.67,
+      "skips": 0,
+      "tests": 52
+    },
+    "linear_geometry": {
+      "derivative_count": 605,
+      "max_relative_error": 2.23593269695138e-14,
+      "status": "pass"
+    },
+    "linear_theory": {
+      "gate": "SUPPORTED_IN_SCOPE",
+      "status": "pass"
+    },
+    "nonlinear_fixtures": {
+      "mechanism": {
+        "independent_reference": {
+          "claim_scope": "finite independent algebra checks, not primary hypothesis evidence",
+          "first_step_errors": [
+            {
+              "eta": 0.001,
+              "max_absolute_error": 2.168404344971009e-19
+            },
+            {
+              "eta": 0.03,
+              "max_absolute_error": 5.204170427930421e-18
+            },
+            {
+              "eta": 0.4,
+              "max_absolute_error": 8.326672684688674e-17
+            }
+          ],
+          "fixture": {
+            "d": 3,
+            "m": 6,
+            "n": 4,
+            "parameters": 30,
+            "root": "mechanism2026110302"
+          },
+          "kernel_relative_error": 1.130109808908142e-16,
+          "phase": "mechanism",
+          "reference": "independent NumPy/manual/complex-step",
+          "schema_version": 1,
+          "status": "pass"
+        },
+        "max_outer_gradient_relative_error": 2.3425899026944934e-08,
+        "outer_gradient_methods": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B9",
+          "F"
+        ],
+        "report_sha256": "e68425577bdf2655dc1187fab218147fd2a4b2bb1a1cd7d5552c1999c02ba9bc"
+      },
+      "smoke": {
+        "config": {
+          "alpha": 0.05,
+          "amplitude_max": 1.5,
+          "amplitude_min": 0.5,
+          "checkpoint_every": 250,
+          "checkpoint_seconds": 60.0,
+          "contrasts": 10,
+          "d": 8,
+          "deterministic": true,
+          "device": "cpu",
+          "direction_decay": 4.0,
+          "dtype": "float64",
+          "execution_microbatch": 2,
+          "generator_version": "nonlinear_sinusoid_v1",
+          "logical_meta_batch": 2,
+          "margin": 0.02,
+          "max_outer_updates": 20,
+          "methods": [
+            "F",
+            "B0",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9"
+          ],
+          "noise_sd": 0.2,
+          "omega_max": 1.5,
+          "omega_min": 0.75,
+          "phase": "smoke",
+          "preparations": null,
+          "schema_version": 1,
+          "steps": 5,
+          "study_id": "nonlinear_v1_stable_runtime_20261104",
+          "support_size": 16,
+          "target_queries": 256,
+          "target_tasks": 8,
+          "train_queries": 64,
+          "train_tasks": 16,
+          "validation_every": 250,
+          "validation_queries": 128,
+          "validation_tasks": 8,
+          "width": 32
+        },
+        "dimensions": {
+          "d": 8,
+          "inner_coordinates": 320,
+          "support_size": 16,
+          "width": 32
+        },
+        "environment": {
+          "packages": {
+            "matplotlib": "3.11.2",
+            "numpy": "2.5.4",
+            "pip": "26.3",
+            "scipy": "1.18.1",
+            "setuptools": "84.2.1",
+            "torch": "2.15.0"
+          },
+          "platform": "macOS-26.7.1-arm64-arm-64bit",
+          "python": "3.12.9 (main, Feb  4 2025, 14:38:38) [Clang 16.0.0 (clang-1600.0.26.6)]"
+        },
+        "failures": [],
+        "methods": {
+          "B0": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B1": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B2": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B3": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B4": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B5": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B6": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B7": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B8": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "B9": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          },
+          "F": {
+            "loss_row_count": 16,
+            "status": "completed",
+            "steps_exercised": [
+              2,
+              5
+            ]
+          }
+        },
+        "report_sha256": "3f43d3af67d96ddd2fb4a2a2dcc0cf95a311468cba0349d5cff5c0e23b747b3e",
+        "unique_source_labels": 2432
+      }
+    },
+    "outside_repository_import": "Installed package imports outside repository without eager Torch",
+    "pip_check": "No broken requirements found.",
+    "public_linear_verifier": [
+      "Verified: 31 paired preparations; 2,048 shared tasks; 14 methods; six equality controls.",
+      "Mean loss: 0.754794 -> 0.706105; reduction 6.45%.",
+      "Archived receipt: matched same-machine clean replay, 16 inputs. Full raw store is not included."
+    ]
+  }
+}
